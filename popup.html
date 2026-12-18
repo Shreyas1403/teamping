@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- LIST VIEW -->
+  <section id="listView">
+    <header>
+      <h1>TeamPing</h1>
+      <label class="pause" title="Pause all reminders">
+        <input type="checkbox" id="pauseAll"><span>Pause all</span>
+      </label>
+    </header>
+
+    <div id="list"></div>
+    <p id="empty" class="muted center">No reminders yet.</p>
+
+    <button id="addBtn" class="primary wide">+ New reminder</button>
+
+    <details>
+      <summary>History</summary>
+      <ul id="history"></ul>
+    </details>
+
+    <footer>
+      <button id="exportBtn" class="link">Share (export)</button>
+      <button id="importBtn" class="link">Import</button>
+      <input type="file" id="importFile" accept=".json" hidden>
+    </footer>
+  </section>
+
+  <!-- FORM VIEW -->
+  <section id="formView" hidden>
+    <header><h1 id="formTitle">New reminder</h1></header>
+
+    <label>Name
+      <input id="fName" placeholder="Daily standup update" maxlength="60">
+    </label>
+
+    <label>Message
+      <textarea id="fMsg" rows="3" placeholder="Hi team 👋 please update your task status."></textarea>
+      <small class="muted">You can use {day}, {date}, {time}</small>
+    </label>
+
+    <label>Chat name in Teams
+      <input id="fChat" placeholder="Project Alpha Team">
+      <small class="muted">Type it exactly as shown in your Teams chat list. Tip: pin the chat in Teams.</small>
+    </label>
+
+    <details class="adv">
+      <summary>Use a link instead (optional)</summary>
+      <label>Teams chat link
+        <input id="fLink" placeholder="https://teams.microsoft.com/l/...">
+      </label>
+    </details>
+
+    <div class="seg" id="fType">
+      <button data-v="interval" class="on">Every few hours</button>
+      <button data-v="daily">Once a day</button>
+    </div>
+
+    <div id="intervalBox" class="row">
+      <label>Every
+        <select id="fEvery">
+          <option value="0.5">30 min</option>
+          <option value="1">1 hour</option>
+          <option value="2" selected>2 hours</option>
+          <option value="3">3 hours</option>
+          <option value="4">4 hours</option>
+          <option value="6">6 hours</option>
+        </select>
+      </label>
+      <label>From <input type="time" id="fStart" value="10:00"></label>
+      <label>To <input type="time" id="fEnd" value="18:00"></label>
+    </div>
+
+    <div id="dailyBox" class="row" hidden>
+      <label>At <input type="time" id="fTime" value="10:00"></label>
+    </div>
+
+    <div class="days" id="fDays"></div>
+
+    <label>When it's time
+      <select id="fMode">
+        <option value="auto">Send automatically</option>
+        <option value="ask">Ask me first (popup)</option>
+        <option value="notify">Only remind me</option>
+      </select>
+    </label>
+
+    <p id="formErr" class="err"></p>
+    <div class="row end">
+      <button id="cancelBtn">Cancel</button>
+      <button id="saveBtn" class="primary">Save</button>
+    </div>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
